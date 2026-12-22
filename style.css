@@ -1,0 +1,46 @@
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; background: #000; color: #fff; font-family: system-ui, -apple-system, sans-serif; overflow: hidden; }
+#app { height: 100dvh; display: flex; flex-direction: column; }
+
+.auth { padding: 40px 24px; display: flex; flex-direction: column; gap: 12px; max-width: 360px; margin: auto; width: 100%; }
+.auth h1 { font-size: 28px; text-align: center; margin-bottom: 16px; }
+.auth input, .auth button { padding: 14px; border-radius: 10px; border: 0; font-size: 16px; }
+.auth input { background: #1c1c1c; color: #fff; }
+.auth button { background: #fe2c55; color: #fff; font-weight: 600; cursor: pointer; }
+.auth .link { background: transparent; color: #aaa; font-weight: 400; font-size: 14px; }
+.err { color: #ff6b6b; font-size: 14px; min-height: 18px; text-align: center; }
+
+.feed { flex: 1; overflow-y: scroll; scroll-snap-type: y mandatory; position: relative; }
+.card { height: 100dvh; scroll-snap-align: start; position: relative; display: flex; align-items: center; justify-content: center; }
+.card video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+
+.overlay { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: flex-end; padding: 14px; pointer-events: none; }
+.overlay > * { pointer-events: auto; }
+.meta { max-width: 72%; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+.meta .user { font-weight: 700; margin-bottom: 4px; font-size: 15px; }
+.meta .cap { font-size: 14px; opacity: .9; line-height: 1.3; }
+.actions { display: flex; flex-direction: column; gap: 12px; align-items: center; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+.act { background: transparent; border: 0; color: #fff; font-size: 24px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.act span { font-size: 11px; opacity: .85; }
+.act.liked { color: #fe2c55; }
+.act.followed { color: #25f4ee; }
+
+.topbar { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center; padding: calc(10px + env(safe-area-inset-top)) 14px 10px; z-index: 10; background: linear-gradient(to bottom, rgba(0,0,0,.65), transparent); }
+.topbar .logo { font-weight: 800; font-size: 19px; letter-spacing: .5px; white-space: nowrap; }
+.topbar button { background: rgba(255,255,255,.12); border: 0; color: #fff; padding: 7px 11px; border-radius: 8px; font-size: 13px; cursor: pointer; white-space: nowrap; }
+
+.fab { position: absolute; bottom: calc(18px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); background: #fe2c55; color: #fff; border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 700; font-size: 14px; cursor: pointer; z-index: 10; box-shadow: 0 6px 20px rgba(254,44,85,.4); }
+
+.modal { position: fixed; inset: 0; background: rgba(0,0,0,.85); display: none; align-items: center; justify-content: center; z-index: 50; padding: 20px; }
+.modal.open { display: flex; }
+.modal .box { background: #171717; border-radius: 14px; padding: 20px; width: 100%; max-width: 360px; display: flex; flex-direction: column; gap: 12px; max-height: 80dvh; }
+.modal .box h2 { font-size: 18px; }
+.modal .box input, .modal .box textarea, .modal .box button { padding: 12px; border-radius: 10px; border: 0; font-size: 15px; }
+.modal .box input, .modal .box textarea { background: #262626; color: #fff; }
+.modal .box textarea { resize: none; min-height: 70px; }
+.modal .box button.primary { background: #fe2c55; color: #fff; font-weight: 600; cursor: pointer; }
+.modal .box button.ghost { background: transparent; color: #aaa; cursor: pointer; }
+.comments-list { overflow-y: auto; max-height: 45dvh; display: flex; flex-direction: column; gap: 10px; }
+.comment { background: #222; padding: 8px 10px; border-radius: 8px; font-size: 14px; }
+.comment b { color: #25f4ee; font-size: 13px; display: block; margin-bottom: 2px; }
+.empty { text-align: center; padding: 80px 20px; color: #777; }
