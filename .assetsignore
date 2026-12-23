@@ -1,2 +1,8 @@
-_redirects
-_headers
+worker.js
+wrangler.jsonc
+wrangler.toml
+.assetsignore
+.git
+.github
+node_modules
+README.md
