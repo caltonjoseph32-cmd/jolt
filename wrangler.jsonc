@@ -1,9 +1,16 @@
 {
   "name": "jolt",
-  "compatibility_date": "2026-12-22",
   "main": "worker.js",
+  "compatibility_date": "2026-06-01",
   "assets": {
     "directory": ".",
-    "binding": "ASSETS"
-  }
+    "binding": "ASSETS",
+    "run_worker_first": ["/upload", "/delete", "/health"]
+  },
+  "r2_buckets": [
+    {
+      "binding": "JOLT_BUCKET",
+      "bucket_name": "YOUR_BUCKET_NAME"
+    }
+  ]
 }
